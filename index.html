@@ -2,27 +2,31 @@
 <html lang="de">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142e2a">
+  <meta name="theme-color" content="#101411">
   <meta name="description" content="Deine Lernwerkstatt für die Informatik-Klausur: PHP, Formulare, EVA, PAPs und Struktogramme. Mit Quiz, Karteikarten und Probeklausur.">
-  <title>PHP Lernwerkstatt · Informatik</title>
-  <link rel="stylesheet" href="style.css">
+  <title>PHP://NEULAND · Informatik</title>
+  <link rel="stylesheet" href="style.css?v=ascii-1">
+  <link rel="stylesheet" href="world.css?v=ascii-1">
 </head>
 <body>
   <a href="#main" class="skip">Zum Inhalt</a>
   <aside id="sidebar">
-    <button class="icon-button" id="close-menu" aria-label="Menü schließen">×</button>
-    <a class="brand" href="#start" aria-label="Lernwerkstatt Startseite"><span class="brand-icon">&lt;/&gt;</span><span>Lernwerkstatt<small>INFORMATIK · PHP</small></span></a>
-    <a class="portal-link" href="https://schafermax809-arch.github.io/lernzettel/">weiter. / Alle Lernseiten</a>
-    <span class="nav-label">DEIN ARBEITSPLATZ</span>
-    <nav aria-label="Hauptnavigation" id="navigation"></nav>
-    <div class="side-bottom"><span class="mini-label">DEIN LERNFORTSCHRITT</span><strong id="side-progress">0 von 7 Kapiteln</strong><div class="progress-track"><i id="side-bar"></i></div><p>Schritt für Schritt. In deinem Tempo.</p><a href="#quellen">Material & Quellen</a></div>
+    <div class="masthead">
+      <a class="brand" href="#start" aria-label="Lernwerkstatt Startseite"><span class="brand-icon">&lt;/&gt;</span><span>PHP://NEULAND<small>DEINE INFORMATIK-LERNWELT</small></span></a>
+      <a class="portal-link" href="https://schafermax809-arch.github.io/lernzettel/">weiter. / Alle Lernseiten</a>
+      <div class="side-bottom"><strong id="side-progress">0 von 7 Kapiteln</strong><div class="progress-track"><i id="side-bar"></i></div></div>
+      <button class="icon-button menu-button" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen">≡</button>
+      <button class="icon-button" id="close-menu" aria-label="Menü schließen">×</button>
+    </div>
+    <div class="nav-wrap"><nav aria-label="Hauptnavigation" id="navigation"></nav></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><button class="icon-button menu-button" id="menu" aria-expanded="false" aria-controls="sidebar" aria-label="Menü öffnen">☰</button><div class="breadcrumb">Informatik <span>/</span> <strong id="crumb">Übersicht</strong></div><a class="top-link" href="#spickzettel">Kurz wiederholen <span class="key">PHP</span></a></header>
+    <header class="topbar"><div class="breadcrumb">Informatik <span>/</span> <strong id="crumb">Übersicht</strong></div><a class="top-link" href="#spickzettel">Kurz wiederholen <span class="key">PHP</span></a></header>
     <main id="main" tabindex="-1"></main>
-    <footer>Für deine nächste Informatikarbeit. <span>Verstehen. Ausprobieren. Sicher werden.</span></footer>
+    <footer><a href="https://schafermax809-arch.github.io/lernzettel/">weiter. / Alle Lernseiten</a> <span>PHP://NEULAND — Verstehen. Ausprobieren. Sicher werden.</span></footer>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=ascii-1"></script>
+  <script src="world.js?v=ascii-1"></script>
 </body>
 </html>

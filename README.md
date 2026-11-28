@@ -1,6 +1,12 @@
-# PHP Lernwerkstatt · Informatik
+# PHP://NEULAND · Informatik
 
 Interaktive deutsche Lernwebsite zur Informatikklausur, aufgebaut nach der bereitgestellten Klausurthemenliste.
+
+## ASCII-Lernwelt
+
+Eigenständige dunkelgrüne Codewelt mit anklickbarer ASCII-Karte, animierten Datenpaketen und kleinen interaktiven Anfragen. Die Testbeträge 80, 100 und 120 Euro zeigen die Verzweigung des Rabattbeispiels. Die Inhalte bleiben über die Hauptnavigation direkt erreichbar; Lerntexte verwenden eine gut lesbare Textschrift.
+
+`world.css` gestaltet die gesamte Anwendung und alle Lernansichten. `world.js` steuert die Anfragesimulation auf der Startseite. Bewegungen werden bei eingeschalteter Systemeinstellung für reduzierte Animationen abgeschaltet. Auf schmalen Bildschirmen bleibt die Karte sichtbar; die Navigation ist horizontal scrollbar und über den Menüknopf vollständig aufklappbar.
 
 - Lernwebsite: https://schafermax809-arch.github.io/informatik-php/
 - Alle Lernseiten im Portal „weiter.“: https://schafermax809-arch.github.io/lernzettel/
