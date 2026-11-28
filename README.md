@@ -1,12 +1,14 @@
-# PHP://NEULAND · Informatik
+# PHP Lernwerkstatt · Informatik
 
 Interaktive deutsche Lernwebsite zur Informatikklausur, aufgebaut nach der bereitgestellten Klausurthemenliste.
 
-## Vollständige ASCII-Oberfläche
+## Übersichtliche Lernoberfläche
 
-Die gesamte Anwendung wird mit Zeichen gestaltet: Rahmen aus `+ - |`, Textmenüs, Schaltflächen in Klammern, ASCII-Tabellen und Fortschrittsbalken. Auch die PAPs und Struktogramme sind Textzeichnungen. Es gibt keine SVG-Grafiken, Bilddateien oder mit CSS gezeichneten Bildschirmrahmen. Alle Lerntexte und Bedienelemente verwenden eine Schrift mit fester Zeichenbreite.
+Die Startseite zeigt den nächsten Lernschritt sowie drei Einstiege: Lernen, Üben und Probeklausur. Sieben Kapitel erscheinen als fortlaufender Lernpfad. Ablauf-Labor, Karteikarten, Spickzettel und Quellen liegen im gemeinsamen Werkzeugmenü.
 
-`ascii.css` gestaltet die Textoberfläche. `ascii-ui.js` zeichnet an die verfügbare Größe angepasste Zeichenrahmen, erzeugt zugängliche Textmenüs und steuert die Lernkarte. Auf der Karte bewegt man `@` mit WASD oder den Pfeiltasten und öffnet ein benachbartes Kapitel mit Enter. Textbuttons und direkte Kapitellinks bieten denselben Zugang auf dem Handy und ohne Tastatursteuerung. Semantische HTML-Controls, Labels und die originale Tabellenstruktur bleiben für assistive Technik erhalten. Lernstände und das Kapitelprotokoll für „weiter.“ verwenden die vorhandenen Speicherschlüssel.
+Lerntexte verwenden eine normale, gut lesbare Textschrift; Codebeispiele behalten eine Schrift mit fester Zeichenbreite. Tabellen und Diagramme sind regulär dargestellt. ASCII bleibt nur als kleine Illustration auf der Startseite erhalten. Spielkarte, Zeichenrahmen und ASCII-Auswahlmenüs wurden entfernt.
+
+`style.css` enthält die Grundstile, `clarity.css` die vereinfachte Darstellung. Lernstand und die Verknüpfung zum Portal verwenden die bisherigen Speicherschlüssel.
 
 - Lernwebsite: https://schafermax809-arch.github.io/informatik-php/
 - Alle Lernseiten im Portal „weiter.“: https://schafermax809-arch.github.io/lernzettel/
