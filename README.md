@@ -2,11 +2,11 @@
 
 Interaktive deutsche Lernwebsite zur Informatikklausur, aufgebaut nach der bereitgestellten Klausurthemenliste.
 
-## ASCII-Lernwelt
+## Vollständige ASCII-Oberfläche
 
-Eigenständige dunkelgrüne Codewelt mit anklickbarer ASCII-Karte, animierten Datenpaketen und kleinen interaktiven Anfragen. Die Testbeträge 80, 100 und 120 Euro zeigen die Verzweigung des Rabattbeispiels. Die Inhalte bleiben über die Hauptnavigation direkt erreichbar; Lerntexte verwenden eine gut lesbare Textschrift.
+Die gesamte Anwendung wird mit Zeichen gestaltet: Rahmen aus `+ - |`, Textmenüs, Schaltflächen in Klammern, ASCII-Tabellen und Fortschrittsbalken. Auch die PAPs und Struktogramme sind Textzeichnungen. Es gibt keine SVG-Grafiken, Bilddateien oder mit CSS gezeichneten Bildschirmrahmen. Alle Lerntexte und Bedienelemente verwenden eine Schrift mit fester Zeichenbreite.
 
-`world.css` gestaltet die gesamte Anwendung und alle Lernansichten. `world.js` steuert die Anfragesimulation auf der Startseite. Bewegungen werden bei eingeschalteter Systemeinstellung für reduzierte Animationen abgeschaltet. Auf schmalen Bildschirmen bleibt die Karte sichtbar; die Navigation ist horizontal scrollbar und über den Menüknopf vollständig aufklappbar.
+`ascii.css` gestaltet die Textoberfläche. `ascii-ui.js` zeichnet an die verfügbare Größe angepasste Zeichenrahmen, erzeugt zugängliche Textmenüs und steuert die Lernkarte. Auf der Karte bewegt man `@` mit WASD oder den Pfeiltasten und öffnet ein benachbartes Kapitel mit Enter. Textbuttons und direkte Kapitellinks bieten denselben Zugang auf dem Handy und ohne Tastatursteuerung. Semantische HTML-Controls, Labels und die originale Tabellenstruktur bleiben für assistive Technik erhalten. Lernstände und das Kapitelprotokoll für „weiter.“ verwenden die vorhandenen Speicherschlüssel.
 
 - Lernwebsite: https://schafermax809-arch.github.io/informatik-php/
 - Alle Lernseiten im Portal „weiter.“: https://schafermax809-arch.github.io/lernzettel/
