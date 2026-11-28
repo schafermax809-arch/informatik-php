@@ -4,15 +4,15 @@ let activeSculpture=null;
 let sculpturePauseChoice=null;
 function mountSculpture(){
  activeSculpture?.destroy();activeSculpture=null;
- const canvas=document.querySelector('#ascii-sculpture');if(!canvas)return;
- const hero=canvas.closest('.code-hero'),button=document.querySelector('#ascii-motion');
+ const canvas=document.querySelector('#ascii-sculpture,#inner-sculpture');if(!canvas)return;
+ const hero=canvas.closest('.code-hero,[data-sculpture-root]'),button=document.querySelector('#ascii-motion');
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let points=[],raf=0,last=0,visible=true,paused=sculpturePauseChoice??reduced.matches,disposed=false,w=0,h=0,cols=0,rows=0,pointerX=0,pointerY=0,tiltX=0,tiltY=0,clock=0;
  const ramp=' .,:;+=*#%@';
  function makePoints(){
   const raster=document.createElement('canvas');raster.width=640;raster.height=240;const r=raster.getContext('2d',{willReadFrequently:true});
-  r.clearRect(0,0,640,240);r.font='800 174px Syne, Arial Black, Arial';r.textAlign='center';r.textBaseline='middle';r.fillStyle='#fff';r.fillText('PHP',320,126);
+  r.clearRect(0,0,640,240);r.font='800 174px Syne, Arial Black, Arial';r.textAlign='center';r.textBaseline='middle';r.fillStyle='#fff';if(canvas.id==='ascii-sculpture')r.fillText('PHP',320,126);else r.fillText(canvas.dataset.word||'PHP',320,126,560);
   const image=r.getImageData(0,0,640,240).data,p=[];
   const alpha=(x,y)=>x>=0&&y>=0&&x<640&&y<240?image[(y*640+x)*4+3]:0;
   for(let y=6;y<234;y+=3)for(let x=6;x<634;x+=3){if(alpha(x,y)<150)continue;const px=(x-320)/155,py=(y-126)/155;
@@ -28,7 +28,7 @@ function mountSculpture(){
   tiltX+=(pointerX-tiltX)*.06;tiltY+=(pointerY-tiltY)*.06;
   const t=(clock||now)*.00028,ay=-.32+Math.sin(t)*.48+tiltX*.35,ax=.1+Math.sin(t*.67)*.12+tiltY*.18,cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);
   const depth=new Float32Array(cols*rows);depth.fill(Infinity);const chars=new Uint8Array(cols*rows);
-  const plot=(x,y,z,light,ring=false)=>{const camera=5.8+z;const gx=Math.round(cols*.5+x/camera*cols*1.42),gy=Math.round(rows*.49+y/camera*rows*1.7);if(gx<0||gx>=cols||gy<0||gy>=rows)return;const i=gy*cols+gx;if(z>=depth[i])return;depth[i]=z;chars[i]=ring?Math.max(1,Math.min(4,light)):Math.max(2,Math.min(ramp.length-1,Math.round(light*(ramp.length-1))));};
+  const plot=(x,y,z,light,ring=false)=>{const camera=5.8+z;const gx=Math.round(cols*.5+x/camera*cols*(canvas.id==='ascii-sculpture'?1.42:1.1)),gy=Math.round(rows*.49+y/camera*rows*1.7);if(gx<0||gx>=cols||gy<0||gy>=rows)return;const i=gy*cols+gx;if(z>=depth[i])return;depth[i]=z;chars[i]=ring?Math.max(1,Math.min(4,light)):Math.max(2,Math.min(ramp.length-1,Math.round(light*(ramp.length-1))));};
   for(let k=0;k<points.length;k++){const p=points[k],[x,y,z]=rotate(p[0],p[1],p[2],cx,sx,cy,sy),[nx,ny,nz]=rotate(p[3],p[4],p[5],cx,sx,cy,sy);const light=.27+Math.max(0,-nz*.82-nx*.38-ny*.25)*.68;plot(x,y,z,light);}
   for(let j=0;j<2;j++)for(let a=0;a<Math.PI*2;a+=.028){const v=a+t*(j?-.15:.2),x=2.25*Math.cos(v),y=.86*Math.sin(v),z=1.05*Math.sin(v+j*1.2)+.18;const rot=rotate(x,y,z,cx,sx,cy,sy);plot(rot[0],rot[1],rot[2],j?2:3,true);}
   ctx.clearRect(0,0,w,h);const cellW=w/cols,cellH=h/rows;ctx.font=`${Math.max(7,cellW*1.6)}px Consolas, monospace`;ctx.textBaseline='middle';ctx.textAlign='center';
