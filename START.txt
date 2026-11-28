@@ -1,0 +1,8 @@
+PHP LERNWERKSTATT · INFORMATIK
+
+ZIP vollständig entpacken und index.html im Browser öffnen. Alle Dateien zusammenlassen.
+
+Unten rechts öffnet „Ansicht“ die Einstellungen: Blau / Collage und Scrollen / Tabs.
+
+Online: https://schafermax809-arch.github.io/informatik-php/
+Alle Lernseiten: https://schafermax809-arch.github.io/lernzettel/
