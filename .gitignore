@@ -1,6 +1,1 @@
-.DS_Store
-Thumbs.db
-.env
-.env.*
-work/
-outputs/
+node_modules/

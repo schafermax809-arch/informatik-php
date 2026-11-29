@@ -8,13 +8,15 @@ Interaktive Lernwebsite für die Informatikklausur, aufgebaut nach der bereitges
 
 ## Design und Ansicht
 
-Der kleine Knopf „Ansicht“ unten rechts öffnet die Einstellungen. „Blau“ zeigt kräftige blaue Flächen und eine animierte ASCII-Schrift, „Collage“ weiße Flächen, große schwarze Schrift und Fundstücke. Unabhängig davon zeigt „Scrollen“ alle Inhalte untereinander; „Tabs“ zeigt die Bereiche einzeln. Kapitel- und Werkzeuglinks funktionieren in beiden Ansichten. Die Auswahl wird im Browser gespeichert.
+Blau ist die Voreinstellung. Eine ausdrücklich gespeicherte Collage-Auswahl bleibt erhalten. Der kleine Knopf „Ansicht“ unten rechts öffnet die Einstellungen. „Blau“ zeigt kräftige blaue Flächen und eine animierte ASCII-Schrift, „Collage“ weiße Flächen, große schwarze Schrift und Fundstücke. Unabhängig davon zeigt „Scrollen“ alle Inhalte untereinander; „Tabs“ zeigt die Bereiche einzeln. Kapitel- und Werkzeuglinks funktionieren in beiden Ansichten. Die Auswahl wird im Browser gespeichert.
 
 Beide Ansichten verwenden dieselben DOM-Elemente. Beim Design- oder Ansichtswechsel bleiben Quizauswahl, Karten und Antwortentwürfe erhalten. In der Collage bewegen sich Objekte beim Scrollen; Abschnittsüberschriften blenden sich ein. Der Scroll-Abschnitt zwischen Lernstoff und Praxis zeigt eine kurz im Sichtbereich verbleibende Collage. Es gibt kein erzwungenes Scrollen. Reduzierte Bewegung wird berücksichtigt, die ASCII-Animation kann pausiert werden.
 
 ## Inhalte
 
 Sieben Kapitel: PHP und HTML, Client–Server, Formulare mit GET/POST, Sequenzen und Variablen, if/else und verschachtelte Auswahl, switch, EVA mit PAP und Struktogrammen sowie die lokale Unterrichtsumgebung. Dazu 26 Quizfragen, 22 Karteikarten, ein Ablauf-Labor mit drei Darstellungen, eine Probeklausur mit sechs Aufgaben und 40 Punkten sowie ein Spickzettel.
+
+Unter „Selber coden“ stehen sechs Schreibaufgaben zu Ausgabe, EVA, if, verschachtelter Auswahl, switch und Formularen sowie ein freier Editor bereit. „Als Webseite ansehen“ führt PHP wirklich im Browser aus und zeigt die erzeugte HTML-Seite. Hinweise und Musterlösungen sind aufklappbar. Entwürfe werden je Aufgabe gespeichert. Formulare können dieselbe Datei per GET oder POST erneut ausführen.
 
 Die Probeklausur verwendet Musterlösungen und Selbstbewertung; offene Texte werden nicht automatisch benotet. Das Labor simuliert ein festes Beispiel im Browser und führt keinen beliebigen PHP-Code aus.
 
@@ -26,10 +28,12 @@ Alle Daten liegen lokal im jeweiligen Browser; es gibt keine Konten oder geräte
 
 ## Ausführen und Quellen
 
-Statisches HTML, CSS und JavaScript ohne Installation oder Build-Schritt. Den vollständigen Ordner behalten und `index.html` im Browser öffnen oder einen lokalen HTTP-Server verwenden. GitHub Pages veröffentlicht das Hauptverzeichnis von `main`; `.nojekyll` deaktiviert Jekyll.
+Statisches HTML, CSS und JavaScript ohne Installation oder Build-Schritt. Für den PHP-Editor GitHub Pages, Sites oder einen lokalen HTTP-Server verwenden, etwa `python -m http.server 8000`. Reine HTML-Vorschauen und Lerninhalte funktionieren auch direkt über `index.html`. Die PHP-Laufzeit wird beim ersten PHP-Aufruf geladen (ca. 19 MB). Details, Lizenz und reproduzierbarer Build stehen unter [vendor/php](vendor/php/README.md). GitHub Pages veröffentlicht das Hauptverzeichnis von `main`; `.nojekyll` deaktiviert Jekyll.
 
 Die drei bereitgestellten PDFs liegen unter `material/`. Die Klausurthemenliste gibt den Umfang vor. Grundlagen stammen aus den Unterrichtsunterlagen, fehlende Inhalte und Übungen sind ergänzt und gekennzeichnet. Die Übungsklausur ist keine Originalklausur. Die Quellenansicht verlinkt Unterrichtsunterlagen, PHP-Handbuch und MDN. Bildassets und Prompts sind in [ASSETS.md](ASSETS.md) dokumentiert.
 
 ## Validierung
 
 JavaScript-Syntax, eindeutige IDs, interne Sprunglinks, Desktop und Handy ohne seitlichen Überstand, Design- und Ansichtswechsel, gespeicherte Auswahl, erhaltene Quizantwort beim Umschalten, Kapitelwechsel mit Zurück-Funktion, Karteikarten und Laborschritte wurden geprüft.
+
+Der Code-Editor wurde mit echter PHP-Ausgabe, Syntaxfehler und anschließender Korrektur, POST-Formular, HTML-Ausgabe, Abbruch einer Endlosschleife, erneutem PHP-Start, gespeicherten Entwürfen sowie beiden Designs und Ansichten auf einem Handyformat geprüft.
