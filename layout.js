@@ -27,7 +27,7 @@ function visiblePage(){
 function updatePageNavigation(id){
  const active=id.startsWith('kapitel/')?'lernplan':id;
  document.querySelectorAll('#navigation a').forEach(a=>{const selected=a.getAttribute('href')==='#'+active;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- document.querySelector('.tools-menu summary').classList.toggle('active',['code','labor','karten','spickzettel','quellen'].includes(active));
+ document.querySelector('.tools-menu summary').classList.toggle('active',['code','builder','labor','karten','spickzettel','quellen'].includes(active));
  const module=modules.find(m=>'kapitel/'+m.id===id);
  const label=module?.title||navItems.find(n=>n[0]===id)?.[2]||'Start';
  $('#crumb').textContent=label;document.title=label+' · PHP Lernwerkstatt';
